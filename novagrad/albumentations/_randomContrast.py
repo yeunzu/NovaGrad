@@ -12,5 +12,5 @@ class RandomContrast(BaseTransform):
         mask_shape = (N,) + (1,) * (len(x_batch.shape) - 1)
         
         # (1 - limit) ~ (1 + limit) 사이의 스칼라 곱 난수 생성
-        factor = 1.0 + (self.backend.rand(mask_shape) * 2 - 1) * self.limit
+        factor = 1.0 + (self.backend.rand(shape=mask_shape) * 2 - 1) * self.limit
         return x_batch * factor

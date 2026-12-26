@@ -94,7 +94,8 @@ class BatchNormalization(BaseLayer):
 
         dx = self.__backward(dout)
 
-        dx = dx.reshape(*self.input_shape)
+        # dx = dx.reshape(*self.input_shape)
+        dx = dx.reshape(self.input_shape)
         return dx
     
     def __backward(self, dout):

@@ -200,6 +200,14 @@ class Backend:
             return jax.random.randint(key=current_key, shape=shape)
         else:
             return np.random.randint(size=shape)
+
+    def repeat(self, arr, repeats, axis, **kwargs):
+        if self._name == 'mlx':
+            return mx.repeat(arr, repeats=repeats, axis=axis)
+        elif self._name == 'jax':
+            return jnp.repeat(arr, repeats=repeats, axis=axis)
+        else:
+            return np.repeat(arr, repeats=repeats, axis=axis)
         
         
     def pad(self, array, pad_width, mode, **kwargs):

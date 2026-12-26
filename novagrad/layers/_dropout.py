@@ -17,7 +17,7 @@ class Dropout(BaseLayer):
         if train_flg == None: train_flg = self.train_flg
 
         if train_flg:
-            self.mask = self.backend.rand(x.shape)
+            self.mask = self.backend.rand(shape=x.shape)
             self.mask = self.mask > self.dropout_ratio
             return x * self.mask
         else:

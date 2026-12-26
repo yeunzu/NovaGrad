@@ -10,6 +10,13 @@ class BaseLayer:
             learning_rate=0.001, 
             **opt_params
     ):
+        """
+        자동 설정되는 것
+        - self.backend
+        - self.learning_rate
+        - self.optimizer
+        - self.params / self.grads
+        """
         self.backend = backend
 
         self.learning_rate = learning_rate

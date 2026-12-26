@@ -25,7 +25,8 @@ class BaseTransform:
 
         # 3. 0~1 사이 균등분포 난수 생성 및 확률 비교
         # 각 이미지마다 독립적으로 적용 여부(True/False)가 결정됨
-        rands = self.backend.rand(mask_shape)
+        # rands = self.backend.rand(mask_shape) # Backend V1 때 쓰던 코드
+        rands = self.backend.randn(mask_shape) # Backend V2로 이동하기 위해 수정 중
         condition = rands < self.p
 
         # 4. 전체 배치에 대해 변환 로직 실행 (JIT 컴파일 시 병렬 처리됨)
